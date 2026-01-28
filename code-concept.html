@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SIMRSPay - QRIS Payment Integration for Hospitals</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-800 dark:text-slate-200">
+<div class="relative flex min-h-screen w-full flex-col">
+<header class="sticky top-0 z-50 w-full border-b border-slate-200/80 dark:border-slate-800/80 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm">
+<div class="container mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
+<div class="flex items-center gap-4">
+<svg class="h-6 w-6 text-primary" fill="none" viewBox="0 0 48 48" xmlns="http://www.w.org/2000/svg">
+<path clip-rule="evenodd" d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+<h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-50">SIMRSPay</h2>
+</div>
+<nav class="hidden items-center gap-8 md:flex">
+<a class="text-sm font-medium text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary" href="#features">Features</a>
+<a class="text-sm font-medium text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary" href="#pricing">Pricing</a>
+<a class="text-sm font-medium text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary" href="#testimonials">Testimonials</a>
+</nav>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold shadow-sm hover:bg-primary/90">
+<span class="truncate">Request Demo</span>
+</button>
+</div>
+</header>
+<main class="flex-1">
+<section class="py-20 sm:py-24 lg:py-32">
+<div class="container mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 lg:grid-cols-2 lg:gap-16">
+<div class="flex flex-col items-start gap-6 text-left">
+<h1 class="text-4xl font-black leading-tight tracking-tighter text-slate-900 dark:text-slate-50 sm:text-5xl md:text-6xl">
+                            Modernize Hospital Payments with QRIS Integration
+                        </h1>
+<p class="text-lg text-slate-600 dark:text-slate-300">
+                            Seamlessly integrate QRIS standard payments from all major Indonesian banks into your SIMRS. Streamline transactions, enhance security, and improve patient experience.
+                        </p>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-primary text-white text-base font-bold shadow-lg hover:bg-primary/90">
+<span class="truncate">Request a Demo</span>
+</button>
+</div>
+<div class="relative w-full flex items-center justify-center">
+<div class="absolute inset-0 bg-primary/20 blur-3xl rounded-full"></div>
+<div class="relative w-[300px] sm:w-[360px] h-auto p-8 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800">
+<div class="flex flex-col items-center text-center">
+<img alt="QRIS Logo" class="h-12 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUJYFnkCTlEbFOjuxf3NxOK5BBDUFmhetwf0JDBlt7qg0OOH8-2uqxQFRTLYmGmPOdRx9jYTDNhGmc58nsEaR1ybRkfpbjVleTFUOb1AkLPympVi0LPZXckxDGaPqpcF2LqjNdfpCBGMdbWHHH4yYn5JazoxwgP6Gg-1NgB0WfHgDefOqH4fnBDXCL_tJ4dFLY3nVJqux9CVWuKVdLPqnGOXyr_jQECtmYyB7XiqQ9kWvE6HjjfqLyiNpJ-uc55t8ajj9R8tsXUJ0"/>
+<p class="mt-4 text-sm font-medium text-slate-600 dark:text-slate-300">Scan QR to pay</p>
+<h3 class="mt-1 text-2xl font-bold text-slate-900 dark:text-slate-100">RS Harapan Kita</h3>
+<div class="mt-6 aspect-square w-full rounded-lg bg-slate-100 dark:bg-slate-800 p-4">
+<img alt="Example QRIS Code" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLHT5LxlxhFb75hXlO_DWlgQzGDnNJhAYKFDGq9cOikepCbOw46-NdfyfgnkPmebfAHaGC3Vs9B4QZ_O8h3hcPlTah9ne3-BGttImGqTEtPh_Z5tTQDb5ziEvlLZTW4e7ddYPBqyOFkWEAn0cBvTELi5UCffWZK8mf3oTO3Mhw-R6-21o6qAwh_TxMZ2A5Z2eu4KLf9_MtvhBprdOw_EPzPh4SBA3Wzxh9595Tm5-mTwCEHoo4CNDIwLs15B61TOko9ucZMuewN50"/>
+</div>
+<div class="mt-6 w-full text-left">
+<p class="text-xs text-slate-500">Total Bill</p>
+<p class="text-xl font-bold text-slate-800 dark:text-slate-200">Rp 1.250.000</p>
+</div>
+</div>
+<div class="absolute -bottom-12 -right-12 sm:-bottom-16 sm:-right-16 w-32 sm:w-40 h-32 sm:h-40 p-4 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 flex flex-col justify-center items-center text-center">
+<div class="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-green-100 dark:bg-green-900/50 flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl sm:text-4xl text-green-500 dark:text-green-400">task_alt</span>
+</div>
+<p class="mt-2 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">Payment Success</p>
+<p class="text-xs text-slate-500">08:42 AM</p>
+</div>
+<div class="absolute -bottom-8 -left-8 sm:-bottom-10 sm:-left-12 w-24 h-24 sm:w-32 sm:h-32 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md rounded-full shadow-xl border border-slate-200 dark:border-slate-800 flex items-center justify-center p-4">
+<img alt="Bank BCA Logo" class="w-full h-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqYToq_pEwlAw8j2Yv4nle6PktFvXegpd2GO826bfvVpm_F8lbfmMDiwYC5pXzIPAYkplwI0UEXPpA1FpWAHX8V65Qs2GZrS7mmWLL8hVT8KAwsZidQ6ySJ7o-kbQRwPzCpralrG3e1SSixhmRp4KIx8Bgv2eM2onptvsG0_eT5lNxVkGKYjwJ_uNhM2YMasTyQWjFASOhqGT2t7kBgT8AX66Or_nRHRYrY84rkEBEPWa3q9yzal9CO-39wGlOoLM-AuakFVo-vac"/>
+</div>
+<div class="absolute -top-10 -right-4 sm:-top-12 sm:-right-6 w-20 h-20 sm:w-24 sm:h-24 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md rounded-full shadow-xl border border-slate-200 dark:border-slate-800 flex items-center justify-center p-4">
+<img alt="Bank Mandiri Logo" class="w-full h-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmE_KKleMXB_G1uM5sOo-sifQ44dIilVr99U8EP9bYgyGN7PbyNmusU2vOcxjvulZk-MTlyeFlMYPfJtDJZj0HkBmCfbb8H_P4zK9Hug3QV-P9RznH05BFi473W_Qb161C3-OHqhToem6ZF_6hdRFZQjjxwavfkRJrAObFShqp_BlMwNPZFggo00P9ikwrOJdwBdlXz_jRuxSE--SAlFukhSq4ZailvyjomW-oYLzrmkM5NGRGwAs6Imfh0HamKZVSHO8AsNQO730"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-12 sm:py-16">
+<div class="container mx-auto max-w-6xl px-4">
+<h2 class="text-center text-lg font-semibold text-slate-600 dark:text-slate-300">Integrated with all QRIS-supported payment providers</h2>
+<div class="mt-8 grid grid-cols-2 place-items-center gap-8 sm:grid-cols-3 md:grid-cols-6">
+<img class="h-10 w-auto" data-alt="Bank BCA Logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqYToq_pEwlAw8j2Yv4nle6PktFvXegpd2GO826bfvVpm_F8lbfmMDiwYC5pXzIPAYkplwI0UEXPpA1FpWAHX8V65Qs2GZrS7mmWLL8hVT8KAwsZidQ6ySJ7o-kbQRwPzCpralrG3e1SSixhmRp4KIx8Bgv2eM2onptvsG0_eT5lNxVkGKYjwJ_uNhM2YMasTyQWjFASOhqGT2t7kBgT8AX66Or_nRHRYrY84rkEBEPWa3q9yzal9CO-39wGlOoLM-AuakFVo-vac"/>
+<img class="h-8 w-auto" data-alt="Bank Mandiri Logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmE_KKleMXB_G1uM5sOo-sifQ44dIilVr99U8EP9bYgyGN7PbyNmusU2vOcxjvulZk-MTlyeFlMYPfJtDJZj0HkBmCfbb8H_P4zK9Hug3QV-P9RznH05BFi473W_Qb161C3-OHqhToem6ZF_6hdRFZQjjxwavfkRJrAObFShqp_BlMwNPZFggo00P9ikwrOJdwBdlXz_jRuxSE--SAlFukhSq4ZailvyjomW-oYLzrmkM5NGRGwAs6Imfh0HamKZVSHO8AsNQO730"/>
+<img class="h-8 w-auto" data-alt="Bank BNI Logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWmNV8kQAtFk-oTSTfXe8QXS6fUpHgNzMxMjOUmNlfAVHI3iLRKNgZPPhYR4nRQwX4BItzx5qyItOT4GPUNQP-uj7gn3DP71vFgDyNuAQbCvMxdjK3xUCPmoWoGCPW-gxNPLtR7F9HQU6QfnzFKJfecw1Tcib2Pu3OZCkseuJaKTuoglBMzIyVp4ltRfLJLwYc_XB2yMpeOrS_r0dFwUW_E26wgGs0ZHtGCwzH9eeSAw-r7g3aD7bq9GKbVIwtR9rFHZQmzqi0CQs"/>
+<img class="h-10 w-auto" data-alt="Bank BRI Logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlq5vic5pvZi3cmHpXc44f9TjpJhDxhqaAIJX9h5U9-NJKAnf8xCEztWJFWQnJNNI10WCJ5eyO8Dd6kwYzQ5XNQe9_FDoVOb7YwxZTTekh9YjBMDRQOgGo9v8mY8qeiU-iQAqmzFhYDqli7JoN0Fspt1pycmJxOfK39XM0aYiDq5P77xz5xofIzryxfADs3cJQ0qvxgRLaKQzbDHZ1Yg5CDHd-DR6g2b5NNrNVq5lz0C-2Ng83kpk7i4KSS0xnuN99mE0pR1QYuHE"/>
+<img class="h-12 w-auto object-contain" data-alt="QRIS Logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUJYFnkCTlEbFOjuxf3NxOK5BBDUFmhetwf0JDBlt7qg0OOH8-2uqxQFRTLYmGmPOdRx9jYTDNhGmc58nsEaR1ybRkfpbjVleTFUOb1AkLPympVi0LPZXckxDGaPqpcF2LqjNdfpCBGMdbWHHH4yYn5JazoxwgP6Gg-1NgB0WfHgDefOqH4fnBDXCL_tJ4dFLY3nVJqux9CVWuKVdLPqnGOXyr_jQECtmYyB7XiqQ9kWvE6HjjfqLyiNpJ-uc55t8ajj9R8tsXUJ0"/>
+<div class="flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-4xl text-green-500">verified_user</span>
+<span class="text-sm font-semibold">QRIS Standard</span>
+</div>
+</div>
+</div>
+</section>
+<section class="py-20 sm:py-24" id="features">
+<div class="container mx-auto max-w-6xl px-4">
+<div class="flex flex-col gap-12">
+<div class="flex flex-col items-start gap-4">
+<h2 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50 sm:text-4xl">
+                                Seamless QRIS Payments for Your Hospital
+                            </h2>
+<p class="max-w-3xl text-lg text-slate-600 dark:text-slate-300">
+                                Our platform empowers your hospital with fast, secure, and interoperable QRIS payments, directly integrated into your Hospital Management Information System (SIMRS).
+                            </p>
+</div>
+<div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+<div class="flex flex-col gap-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+<span class="material-symbols-outlined text-3xl text-primary">qr_code_2</span>
+<div class="flex flex-col gap-1">
+<h3 class="text-lg font-bold text-slate-900 dark:text-slate-50">Streamlined QRIS Process</h3>
+<p class="text-sm text-slate-600 dark:text-slate-300">Generate dynamic QRIS codes for each transaction, simplifying the payment process for patients and staff.</p>
+</div>
+</div>
+<div class="flex flex-col gap-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+<span class="material-symbols-outlined text-3xl text-primary">account_balance</span>
+<div class="flex flex-col gap-1">
+<h3 class="text-lg font-bold text-slate-900 dark:text-slate-50">Broad Bank Interoperability</h3>
+<p class="text-sm text-slate-600 dark:text-slate-300">Accept payments from any Indonesian bank or e-wallet that supports the QRIS standard.</p>
+</div>
+</div>
+<div class="flex flex-col gap-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+<span class="material-symbols-outlined text-3xl text-primary">lock</span>
+<div class="flex flex-col gap-1">
+<h3 class="text-lg font-bold text-slate-900 dark:text-slate-50">Secure &amp; Compliant</h3>
+<p class="text-sm text-slate-600 dark:text-slate-300">All transactions are secured and fully compliant with the national QRIS standards for safety and reliability.</p>
+</div>
+</div>
+<div class="flex flex-col gap-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+<span class="material-symbols-outlined text-3xl text-primary">task_alt</span>
+<div class="flex flex-col gap-1">
+<h3 class="text-lg font-bold text-slate-900 dark:text-slate-50">Automated Reconciliation</h3>
+<p class="text-sm text-slate-600 dark:text-slate-300">Automatically match QRIS payments with patient invoices in your SIMRS, eliminating manual entry.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-20 sm:py-24 bg-white dark:bg-slate-900" id="pricing">
+<div class="container mx-auto max-w-6xl px-4 text-center">
+<h2 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50 sm:text-4xl">Simple, Transparent Pricing</h2>
+<p class="mt-4 max-w-2xl mx-auto text-lg text-slate-600 dark:text-slate-300">Choose a plan that fits your hospital's needs. All plans come with full QRIS integration and dedicated support.</p>
+<div class="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+<div class="flex flex-col rounded-xl border border-slate-200 dark:border-slate-800 p-8 text-left">
+<h3 class="text-lg font-semibold text-slate-900 dark:text-slate-50">Basic</h3>
+<p class="mt-2 text-sm text-slate-600 dark:text-slate-300">For smaller clinics and hospitals getting started.</p>
+<p class="mt-6 text-4xl font-bold text-slate-900 dark:text-slate-50">Rp 2 Juta<span class="text-base font-medium text-slate-500">/bulan</span></p>
+<ul class="mt-6 space-y-4 text-sm">
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-green-500">check_circle</span>Full QRIS Payment Integration</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-green-500">check_circle</span>Up to 1,000 transactions/month</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-green-500">check_circle</span>Standard Reporting</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-green-500">check_circle</span>Email Support</li>
+</ul>
+<button class="mt-8 flex w-full items-center justify-center rounded-lg h-10 px-4 bg-primary/20 text-primary text-sm font-bold hover:bg-primary/30">Choose Plan</button>
+</div>
+<div class="flex flex-col rounded-xl border-2 border-primary p-8 text-left relative">
+<div class="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-white">Most Popular</div>
+<h3 class="text-lg font-semibold text-primary">Professional</h3>
+<p class="mt-2 text-sm text-slate-600 dark:text-slate-300">For growing hospitals with higher transaction volumes.</p>
+<p class="mt-6 text-4xl font-bold text-slate-900 dark:text-slate-50">Rp 5 Juta<span class="text-base font-medium text-slate-500">/bulan</span></p>
+<ul class="mt-6 space-y-4 text-sm">
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-green-500">check_circle</span>Full QRIS Payment Integration</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-green-500">check_circle</span>Up to 5,000 transactions/month</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-green-500">check_circle</span>Advanced Reporting &amp; Analytics</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-green-500">check_circle</span>Priority Phone &amp; Email Support</li>
+</ul>
+<button class="mt-8 flex w-full items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold shadow-md hover:bg-primary/90">Choose Plan</button>
+</div>
+<div class="flex flex-col rounded-xl border border-slate-200 dark:border-slate-800 p-8 text-left">
+<h3 class="text-lg font-semibold text-slate-900 dark:text-slate-50">Enterprise</h3>
+<p class="mt-2 text-sm text-slate-600 dark:text-slate-300">For large hospitals and hospital networks.</p>
+<p class="mt-6 text-4xl font-bold text-slate-900 dark:text-slate-50">Custom</p>
+<ul class="mt-6 space-y-4 text-sm">
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-green-500">check_circle</span>Full QRIS Payment Integration</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-green-500">check_circle</span>Unlimited Transactions</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-green-500">check_circle</span>Custom Reporting &amp; API Access</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-green-500">check_circle</span>Dedicated Account Manager</li>
+</ul>
+<button class="mt-8 flex w-full items-center justify-center rounded-lg h-10 px-4 bg-primary/20 text-primary text-sm font-bold hover:bg-primary/30">Contact Us</button>
+</div>
+</div>
+</div>
+</section>
+<section class="py-20 sm:py-24" id="testimonials">
+<div class="container mx-auto max-w-6xl px-4">
+<h2 class="text-center text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50 sm:text-4xl">Trusted by Leading Hospitals in Indonesia</h2>
+<div class="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+<div class="flex flex-col rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+<p class="text-slate-600 dark:text-slate-300">"Implementing QRIS payments with SIMRSPay was a game-changer. Our patients appreciate the convenience, and our finance team loves the automated reconciliation. It's fast, secure, and efficient."</p>
+<div class="mt-4 flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-slate-200 dark:bg-slate-700 bg-cover bg-center" data-alt="Photo of Budi Santoso" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCiBufXMpOk6kUM82Icyj5YRkiDugPyAhvchOwIKimkXpXaiuny3nGI2Q65DoDQbQ79QWqnBDiVLmado-FHQZGiNQLtyz-CK2HXzqUoK7wDHQlsCA39jj2qR1l0Hu-0CkzHxD5gE4r4HSi8SnQdor26g4doWLriZNepPhgzOODfUP19VoDSYE1LOfLJ53xtYrJ4mbgR9ZvKGHKZPrmSl6FxI8iug0uP1X6Jg9zDjkHTHOgWDqPROu6d4YakJt0ZU20IHEYyi7HbSvc')"></div>
+<div>
+<p class="font-semibold text-slate-900 dark:text-slate-50">Budi Santoso</p>
+<p class="text-sm text-slate-500">Finance Director, RS Harapan Kita</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+<p class="text-slate-600 dark:text-slate-300">"The integration into our existing SIMRS was seamless. The ability to accept payments from any QRIS-supported app has significantly improved our operational efficiency. Highly recommended!"</p>
+<div class="mt-4 flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-slate-200 dark:bg-slate-700 bg-cover bg-center" data-alt="Photo of Siti Aminah" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAUkX_hxl3D4-V61ppBWBoPSt7ctCBKURhwaAHaBWMI64fJoO4oDVjnF4JoZLIYY5eSWKydY7-s24A-RmB4MR23A0YfGVEUc2K86Pq7__6fiPIYj39TTMitoUBg_ZARsfXGl7qp-AQs_Zu_LoRVB4zJj-vGBAvOXAWYfqvmf_8HSAGXDo_kMgB4CUXSlNFc6DdIN8tSF0VxjeNGCB4eLyHrcX7dgHAxny6n-VKiLeynoTcAV2ibeCF9DHfrVqZ8GMgAICH5vdohzN8')"></div>
+<div>
+<p class="font-semibold text-slate-900 dark:text-slate-50">Siti Aminah</p>
+<p class="text-sm text-slate-500">IT Manager, RS Mitra Keluarga</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+<p class="text-slate-600 dark:text-slate-300">"Security and compliance with national standards are non-negotiable for us. SIMRSPay provides a robust and trustworthy QRIS gateway that gives us complete peace of mind."</p>
+<div class="mt-4 flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-slate-200 dark:bg-slate-700 bg-cover bg-center" data-alt="Photo of Agus Wijoyo" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAOVF1MgeMjnYxF4my04mVH8hA0ZUYI42-MtqANH-71QRsGgRh_psF7ZHxzvzfYnLwdXN0pVVyaAk_pzcIu2fse5ljFxrbQ6ynDM_wjrUKtIZjhmn8ZBq3lGMFLzCvTUve2iQMaQTlmH03B6dea8FuzD5wqZkfhiXNfNtbjG5-b5Px01SEwDbvR7roxyWlhAXdMAkul_YGuxaA4Kna4V0Y4JWJWrjewicvDuC18Tke84Z6IqXM9TL1OWRFhc6_gsmDW_NXVLkmnnKs')"></div>
+<div>
+<p class="font-semibold text-slate-900 dark:text-slate-50">Agus Wijoyo</p>
+<p class="text-sm text-slate-500">Head of Administration, RS Medika</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-20 sm:py-24">
+<div class="container mx-auto max-w-4xl px-4 text-center">
+<h2 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-50 sm:text-4xl">Ready to Simplify Payments with QRIS?</h2>
+<p class="mt-4 text-lg text-slate-600 dark:text-slate-300">
+                        Schedule a free demo to see how SIMRSPay can integrate secure, efficient QRIS payments directly into your hospital's workflow.
+                    </p>
+<button class="mt-8 flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-primary text-white text-base font-bold shadow-lg hover:bg-primary/90 mx-auto">
+<span class="truncate">Request a Free Demo</span>
+</button>
+</div>
+</section>
+</main>
+<footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
+<div class="container mx-auto max-w-6xl px-4 py-8">
+<div class="flex flex-col items-center justify-between gap-6 md:flex-row">
+<div class="flex items-center gap-4">
+<svg class="h-6 w-6 text-primary" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+<h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-50">SIMRSPay</h2>
+</div>
+<p class="text-sm text-slate-500">© 2024 SIMRSPay. All rights reserved.</p>
+<div class="flex items-center gap-4">
+<a class="text-sm text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary" href="#">Privacy Policy</a>
+<a class="text-sm text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary" href="#">Terms of Service</a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+</body></html>
